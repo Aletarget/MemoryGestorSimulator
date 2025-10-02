@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador de Memoria Multiprogramada</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { text-align: center; }
+    .controls { margin-bottom: 20px; }
+    .memory {
+      width: 500px;
+      height: 400px;
+      border: 2px solid #333;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .block {
+      border: 1px solid #aaa;
+      text-align: center;
+      font-size: 10px;
+      color: white;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 5px;
+      text-align: center;
+    }
+    th {
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <h1>Simulador de Gestión de Memoria (16 MiB)</h1>
+  
+  <div class="controls">
+    <label>Método: </label><br>
+    <label><input type="radio" name="method" value="fixed" checked> Particiones fijas</label><br>
+    <label><input type="radio" name="method" value="variable"> Particiones variables</label><br>
+    <label><input type="radio" name="method" value="dynamic"> Dinámicas (sin compactación)</label><br>
+    <label><input type="radio" name="method" value="compact"> Dinámicas (con compactación)</label><br><br>
+
+    <label>Algoritmo: 
+      <select id="algorithm">
+        <option value="first">Primer ajuste</option>
+        <option value="best">Mejor ajuste</option>
+        <option value="worst">Peor ajuste</option>
+      </select>
+    </label><br><br>
+
+    <label>Programa: 
+      <select id="programSelect">
+      </select>
+    </label>
+    <button onclick="addProgram()">Agregar Programa</button>
+    <button onclick="resetMemory()">Reiniciar</button>
+  </div>
+
+  <div class="memory" id="memory"></div>
+
+  <h2>Tabla de descripción de particiones</h2>
+  <table id="partitionTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>PID</th>
+        <th>L/O</th>
+        <th>Base Dec</th>
+        <th>Base Hex</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="scriptLaboratorio.js">
+    
+  </script>
+</body>
+</html>
+
